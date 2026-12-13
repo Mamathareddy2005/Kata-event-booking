@@ -1,0 +1,384 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* ==========================================================================
+   1. DESIGN TOKENS & INDIAN MAXIMALIST PALETTE
+   ========================================================================== */
+:root {
+  --paper: #F3EBDD;
+  --paper-dark: #E6DAC4;
+  --ink: #2A2118;
+  --vermilion: #E5472E;
+  --marigold: #FFC21A;
+  --rani: #E8267B;
+  --peacock: #18B4E9;
+  --indigo: #1B2A6B;
+  --coral: #E84A4A;
+  --maroon: #6B0F1A;
+  --sage: #5C6B4A;
+  --emerald: #1F9C84;
+  --purple: #4A1966;
+  --gray: #8d8577;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(rgba(42, 33, 24, 0.09) 1px, transparent 1.5px),
+    radial-gradient(rgba(232, 38, 123, 0.05) 1px, transparent 1.5px);
+  background-size: 14px 14px, 23px 23px;
+  background-position: 0 0, 7px 7px;
+}
+
+button, input, select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+button {
+  text-transform: uppercase;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px dashed var(--marigold);
+  outline-offset: 3px;
+}
+
+.rz { font-family: 'Rozha One', Georgia, serif; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.an { font-family: 'Anton', Impact, sans-serif; font-weight: 400; }
+.ys { font-family: 'Yeseva One', serif; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.bw { font-family: 'Bowlby One', Impact, sans-serif; font-weight: 400; }
+
+/* ==========================================================================
+   2. ANIMATIONS & MICRO-INTERACTIONS
+   ========================================================================== */
+@keyframes jig { 20% { transform: rotate(-3deg) scale(1.04); } 40% { transform: rotate(2.5deg) scale(1.05); } 60% { transform: rotate(-1.5deg); } 80% { transform: rotate(1deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinRev { to { transform: rotate(-360deg); } }
+@keyframes slam { from { transform: rotate(-14deg) scale(3.2); opacity: 0; } }
+@keyframes float { 50% { transform: translateY(-7px) rotate(-1.2deg); } }
+@keyframes printup { from { transform: translateY(102%); } }
+@keyframes mq { to { transform: translateX(-50%); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes pgin { from { opacity: 0; transform: scale(0.97); } }
+@keyframes pulse { 50% { opacity: 0.45; } }
+@keyframes cf { to { transform: translate(var(--dx), var(--dy)) rotate(360deg) scale(0.3); opacity: 0; } }
+
+.jig:hover { animation: jig 0.55s ease; }
+
+.punch {
+  background: var(--ink); color: var(--paper); padding: 8px 22px; font-weight: 700; font-size: 18px;
+  border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--vermilion); transition: transform 0.12s, box-shadow 0.12s, background-color 0.15s;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.punch:hover:not(:disabled) { transform: translate(-2px, -2px) rotate(-1.5deg); box-shadow: 6px 6px 0 var(--vermilion); }
+.punch:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: none; }
+.punch:disabled { background: var(--gray); border-color: var(--gray); box-shadow: 2px 2px 0 var(--ink); cursor: not-allowed; color: #fff; }
+.punch.busy { color: transparent !important; }
+.punch.busy::after { content: "•••"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--marigold); animation: blink 0.7s infinite; }
+
+.notch {
+  -webkit-mask: radial-gradient(circle var(--r, 12px) at 0 50%, #0000 96%, #000) left/51% 100% no-repeat, radial-gradient(circle var(--r, 12px) at 100% 50%, #0000 96%, #000) right/51% 100% no-repeat;
+  mask: radial-gradient(circle var(--r, 12px) at 0 50%, #0000 96%, #000) left/51% 100% no-repeat, radial-gradient(circle var(--r, 12px) at 100% 50%, #0000 96%, #000) right/51% 100% no-repeat;
+}
+
+.truck-border {
+  height: 16px; width: 100%;
+  background: radial-gradient(circle, var(--marigold) 3.5px, transparent 4px) 0 0 / 16px 16px, repeating-linear-gradient(90deg, var(--rani) 0 32px, var(--peacock) 32px 64px, var(--emerald) 64px 96px, var(--vermilion) 96px 128px);
+  border-block: 3px solid var(--ink);
+}
+.patchwork-strip {
+  height: 22px; width: 100%;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.25) 0 4px, transparent 4px 8px), repeating-linear-gradient(90deg, #E8267B 0 45px, #FFC21A 45px 90px, #1F9C84 90px 135px, #1B2A6B 135px 180px, #E5472E 180px 225px);
+  border-block: 3px solid var(--ink);
+}
+
+.mand { position: absolute; width: min(38vw, 340px); aspect-ratio: 1; z-index: 0; opacity: 0.72; pointer-events: none; }
+.mand svg { width: 100%; height: 100%; animation: spin 65s linear infinite; }
+.mand.rev-spin svg { animation: spinRev 80s linear infinite; }
+
+.sec { position: relative; padding: 68px 20px; overflow: hidden; }
+.in-w { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; }
+.h2 { font-family: 'Rozha One', serif; text-transform: none; letter-spacing: 0; font-size: clamp(36px, 6vw, 66px); line-height: 1; margin: 0 0 10px; }
+.rev { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.rev.in { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   3. TOP PROTO BANNER & STICKY MAXIMALIST NAVBAR
+   ========================================================================== */
+#protoBanner { background: var(--marigold); color: var(--ink); text-align: center; font-weight: 700; font-size: 14px; padding: 6px 32px; position: relative; z-index: 55; border-bottom: 2px solid var(--ink); }
+#protoBanner button { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 800; line-height: 1; }
+
+nav {
+  position: sticky; top: 0; z-index: 50; background: var(--ink); color: var(--paper);
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 10px 18px;
+  border-bottom: 5px dotted var(--marigold); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+nav .logo { font-family: 'Rozha One', serif; font-size: 28px; text-transform: none; letter-spacing: 0; margin-right: auto; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--paper); }
+nav .logo em { color: var(--marigold); font-style: normal; }
+nav .logo .dev-tag { background: var(--rani); color: #fff; font-size: 16px; padding: 1px 8px; border: 2px solid var(--marigold); transform: rotate(-4deg); }
+nav a.nav-link { font-weight: 700; font-size: 16px; text-decoration: none; color: inherit; padding: 4px 8px; transition: 0.15s; }
+nav a.nav-link:hover { background: var(--marigold); color: var(--ink); animation: jig 0.45s; }
+.pill { border: 2px solid var(--marigold); padding: 3px 10px; font-weight: 700; font-size: 14px; color: var(--marigold); background: rgba(255, 255, 255, 0.04); transition: 0.15s; }
+.pill:hover { background: var(--marigold); color: var(--ink); }
+.pill.role-admin { border-color: var(--peacock); color: var(--peacock); }
+.pill.role-admin:hover { background: var(--peacock); color: var(--ink); }
+.acc { width: 38px; height: 38px; border-radius: 50%; background: var(--rani); border: 2px solid var(--marigold); display: grid; place-items: center; font-weight: 700; font-size: 17px; color: #fff; text-decoration: none; position: relative; }
+.acc b { position: absolute; top: -7px; right: -9px; background: var(--marigold); color: var(--ink); border: 2px solid var(--ink); font-size: 12px; border-radius: 10px; padding: 0 5px; line-height: 1.2; }
+@media (max-width: 820px) { nav a.hide { display: none; } }
+
+/* ==========================================================================
+   4. CITY GATE MODAL (STARBURST & TRUCK-ART TICKET PICKER)
+   ========================================================================== */
+#gate { position: fixed; inset: 0; z-index: 110; overflow-y: auto; display: grid; place-items: center; padding: 36px 16px; background: radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.22) 3px, transparent 4px) 0 0 / 36px 36px, repeating-conic-gradient(from 0deg at 50% 115%, #E8267B 0deg 8deg, #C91865 8deg 16deg); }
+#gate::before { content: ""; position: fixed; inset: 10px; border: 8px dotted var(--marigold); pointer-events: none; z-index: 3; }
+#gate:not(.hide) { animation: pgin 0.35s ease-out; }
+#gate.hide { display: none; }
+#gate.leave { animation: gout 0.45s forwards; }
+@keyframes gout { to { transform: translateY(-100%); opacity: 0; } }
+
+.gate-in { position: relative; z-index: 2; max-width: 1020px; width: 100%; text-align: center; }
+.gq { font-family: 'Rozha One', serif; text-transform: none; letter-spacing: 0; color: #fff; font-size: clamp(22px, 3.2vw, 32px); margin: 0; text-shadow: 2px 2px 0 var(--ink); }
+.gh { font-size: clamp(50px, 10vw, 112px); line-height: 0.94; margin: 6px 0 0; color: var(--marigold); text-shadow: 5px 5px 0 var(--ink); }
+.cities { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-top: 30px; }
+.city { position: relative; padding: 24px 16px; color: var(--ink); animation: float 4s ease-in-out infinite; cursor: pointer; border: 0; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.32)); transition: transform 0.15s; }
+.city::before { content: ""; position: absolute; inset: 7px; border: 2px dashed var(--vermilion); pointer-events: none; }
+.city:nth-child(2n) { animation-delay: -1.3s; }
+.city:nth-child(3n) { animation-delay: -2.5s; }
+.city:hover { animation: jig 0.55s; }
+.city .dvn { display: block; font-family: 'Rozha One', serif; font-size: 44px; line-height: 1; text-transform: none; }
+.city .cn { display: block; font-weight: 800; font-size: 25px; margin-top: 4px; }
+.city small { display: inline-block; margin-top: 6px; padding: 1px 8px; background: var(--ink); color: var(--marigold); font-weight: 700; font-size: 13px; }
+.gfine { color: #fff; font-weight: 700; font-size: 16px; margin-top: 28px; text-shadow: 1px 1px 0 var(--ink); }
+
+/* ==========================================================================
+   5. HERO SECTION
+   ========================================================================== */
+.hero { background-color: var(--rani); min-height: 82vh; display: grid; place-items: center; text-align: center; background-image: radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.22) 3px, transparent 4px), repeating-linear-gradient(45deg, transparent 0 36px, rgba(255, 194, 26, 0.18) 36px 38px); background-size: 38px 38px, auto; }
+.hero::before { content: ""; position: absolute; inset: 12px; border: 8px dotted var(--marigold); pointer-events: none; z-index: 3; }
+.hero-badges { display: flex; justify-content: center; align-items: center; margin-bottom: 22px; }
+.cityline { background: var(--marigold); color: var(--ink); border: 3px solid var(--ink); padding: 5px 20px; font-weight: 800; font-size: 19px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-1.5deg); transition: transform 0.15s; }
+.cityline:hover { transform: rotate(1deg) scale(1.04); }
+
+.hero h1 { font-family: 'Rozha One', serif; text-transform: none; letter-spacing: 0; color: #fff; font-weight: 400; font-size: clamp(42px, 8.2vw, 106px); line-height: 0.96; margin: 0; min-height: 2.05em; text-shadow: 5px 5px 0 var(--ink), 9px 9px 0 var(--indigo); }
+.caret { display: inline-block; width: 0.08em; height: 0.85em; background: var(--marigold); margin-left: 4px; animation: blink 0.8s steps(2) infinite; vertical-align: -0.05em; }
+.oops { position: absolute; right: -2%; top: -14%; background: var(--marigold); color: var(--ink); font-family: 'Anton', sans-serif; font-size: clamp(20px, 3vw, 34px); padding: 5px 16px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: rotate(11deg) scale(0); transition: transform 0.3s cubic-bezier(0.3, 1.9, 0.5, 1); }
+.oops.on { transform: rotate(11deg) scale(1); }
+
+.hero p { color: #fff; font-size: clamp(19px, 2.5vw, 24px); font-weight: 700; margin: 16px 0 24px; text-shadow: 2px 2px 0 var(--ink); }
+.hero .sub { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* Marquee Ticker */
+.tick { background: var(--ink); color: var(--marigold); overflow: hidden; white-space: nowrap; padding: 10px 0; font-weight: 700; font-size: 20px; border-block: 4px solid var(--marigold); }
+.tick-inner { display: inline-flex; animation: mq 34s linear infinite; }
+.tick:hover .tick-inner { animation-play-state: paused; }
+.tick-item { display: inline-flex; align-items: center; gap: 14px; padding-right: 36px; }
+.tick-chip { background: var(--rani); color: #fff; padding: 1px 10px; border: 2px solid var(--marigold); font-size: 16px; cursor: pointer; }
+.tick-chip:hover { background: var(--marigold); color: var(--ink); }
+
+/* ==========================================================================
+   6. HAND-PAINTED BOLLYWOOD / TRUCK-ART POSTER CARDS
+   ========================================================================== */
+.poster { --bg: #fff; --fg: #000; --fg2: #000; position: relative; aspect-ratio: 4 / 5; background: var(--bg); color: var(--fg); padding: 22px 20px 18px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; cursor: pointer; transition: transform 0.18s ease-out, box-shadow 0.18s ease-out; box-shadow: 7px 7px 0 var(--ink); border: 3px solid var(--ink); }
+.poster:hover { transform: translate(-3px, -4px) rotate(-1deg); box-shadow: 11px 11px 0 var(--ink); }
+
+.poster::before { content: ""; position: absolute; inset: 0; padding: 10px; background: radial-gradient(circle, var(--fg) 2.5px, transparent 3px) 0 0 / 11px 11px, var(--fg2); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; z-index: 4; }
+
+.jharokha-frame { position: absolute; inset: 14px; border: 2px solid var(--fg2); border-radius: 90px 90px 0 0; opacity: 0.55; pointer-events: none; z-index: 3; }
+.poster .dv { position: absolute; top: 7%; right: -3%; font-family: 'Rozha One', serif; font-size: clamp(86px, 13vw, 145px); line-height: 1; color: var(--fg2); opacity: 0.34; z-index: 1; transform: rotate(-6deg); text-transform: none; pointer-events: none; }
+
+.poster .art-svg { position: absolute; inset: 14px; display: flex; align-items: center; justify-content: center; opacity: 0.42; z-index: 1; pointer-events: none; transition: transform 0.35s ease, opacity 0.35s ease; }
+.poster:hover .art-svg { transform: scale(1.06) rotate(2deg); opacity: 0.55; }
+.poster .art-svg svg { width: 86%; height: 86%; }
+
+.poster > *:not(.jharokha-frame):not(.dv):not(.art-svg) { position: relative; z-index: 2; }
+.poster .top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 14px; padding: 6px 6px 0; }
+.poster .top span:first-child { background: var(--ink); color: var(--marigold); padding: 1px 7px; }
+.poster .tt { font-family: var(--tf, 'Rozha One'); font-size: clamp(32px, 5vw, 54px); line-height: 0.92; word-break: break-word; padding: 0 6px; text-shadow: 3px 3px 0 var(--fg2), 5px 5px 0 rgba(0, 0, 0, 0.35); }
+.poster .venue-sub { font-size: 14px; font-weight: 700; padding: 0 6px; opacity: 0.95; }
+.poster .bot { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 6px; font-weight: 800; font-size: 17px; }
+.poster .bot .pr { background: var(--fg); color: var(--bg); border: 2px solid var(--ink); padding: 2px 11px; font-family: 'Rozha One', serif; font-size: 22px; text-transform: none; }
+.poster .bot .book-cta { background: var(--ink); color: #fff; padding: 3px 10px; font-size: 14px; }
+
+.rubber { border: 3px solid var(--vermilion); color: var(--vermilion); background: rgba(243, 235, 221, 0.92); padding: 1px 9px; font-weight: 800; font-size: 15px; transform: rotate(-9deg); animation: slam 0.45s backwards; display: inline-block; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2); }
+.poster .rubber { position: absolute; top: 46px; left: 16px; z-index: 5; }
+
+.th-green { --bg: #1F9C84; --fg: #FFE81F; --fg2: #0B4F45; --tf: 'Bowlby One', Impact, sans-serif; }
+.th-cyan { --bg: #18B4E9; --fg: #FFE81F; --fg2: #E8267B; --tf: 'Rozha One', serif; }
+.th-blue { --bg: #1B2A6B; --fg: #FFC21A; --fg2: #18B4E9; --tf: 'Anton', Impact, sans-serif; }
+.th-coral { --bg: #E84A4A; --fg: #F6E3A1; --fg2: #6B0F1A; --tf: 'Rozha One', serif; }
+.th-maroon { --bg: #6B0F1A; --fg: #F3EBDD; --fg2: #D9A441; --tf: 'Rozha One', serif; }
+.th-yellow { --bg: #FFC21A; --fg: #1B2A6B; --fg2: #E8267B; --tf: 'Anton', Impact, sans-serif; }
+.th-teal { --bg: #2CB5C6; --fg: #FFC21A; --fg2: #E8267B; --tf: 'Anton', Impact, sans-serif; }
+.th-red { --bg: #D6252E; --fg: #FFE81F; --fg2: #1B2A6B; --tf: 'Rozha One', serif; }
+.th-blue .tt, .th-yellow .tt, .th-teal .tt { text-transform: uppercase; }
+
+/* ==========================================================================
+   7. FRESH ON THE BILL CAROUSEL (#drops)
+   ========================================================================== */
+.drops { background: var(--indigo); color: #fff; background-image: radial-gradient(var(--marigold) 2px, transparent 3px), repeating-linear-gradient(-45deg, rgba(24, 180, 233, 0.08) 0 18px, transparent 18px 36px); background-size: 22px 22px, auto; }
+.deck { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 0; }
+.deck::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; padding: 16px 4px; }
+.slide-card { display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 28px; align-items: center; background: rgba(15, 23, 62, 0.72); border: 4px solid var(--marigold); padding: 22px; box-shadow: 8px 8px 0 var(--rani); }
+@media (max-width: 680px) { .slide-card { grid-template-columns: 1fr; } }
+.ctl { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.arrow { width: 44px; height: 44px; border: 3px solid var(--marigold); background: var(--ink); border-radius: 50%; color: var(--marigold); font-size: 24px; font-weight: 800; display: grid; place-items: center; transition: 0.15s; }
+.arrow:hover { background: var(--marigold); color: var(--ink); transform: scale(1.08); }
+.dots { display: flex; gap: 10px; flex: 1; justify-content: center; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--marigold); background: transparent; padding: 0; transition: 0.2s; }
+.dot.on { background: var(--marigold); transform: scale(1.25); }
+
+/* Sticker for the relocated quote */
+.sakhi-sticker {
+  display: inline-block;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 14px;
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--rani);
+  transform: rotate(2.5deg);
+  margin-left: 12px;
+  vertical-align: middle;
+}
+.sakhi-sticker span { color: var(--rani); }
+
+/* ==========================================================================
+   8. INTERACTIVE "BREAK*" SNAP BAND & MOOD PICKER (#moods)
+   ========================================================================== */
+.band-y { background: var(--marigold); text-align: center; background-image: radial-gradient(rgba(232, 38, 123, 0.14) 2px, transparent 2.5px); background-size: 16px 16px; }
+.snapq { font-family: 'Rozha One', serif; text-transform: none; letter-spacing: 0; font-size: clamp(34px, 6.8vw, 88px); line-height: 1.05; }
+.brk { display: inline-flex; color: var(--rani); font-family: inherit; font-size: inherit; text-transform: none; letter-spacing: 0; text-shadow: 3px 3px 0 var(--ink); }
+.brk span { display: inline-block; transition: transform 0.55s cubic-bezier(0.22, 1.5, 0.36, 1); }
+.snapq.snapped .brk span:first-child { transform: translate(-14px, -8px) rotate(-14deg); }
+.snapq.snapped .brk span:last-child { transform: translate(16px, 10px) rotate(16deg); }
+.band-y .after { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.5s ease; font-size: 24px; font-weight: 700; }
+.band-y.snapped .after { max-height: 110px; opacity: 1; margin-top: 12px; }
+
+.moods-sec { background: var(--emerald); color: #fff; background-image: radial-gradient(rgba(255, 232, 31, 0.16) 2px, transparent 2.5px); background-size: 18px 18px; }
+.mood-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 22px; }
+.mood-card { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 18px 16px; text-align: left; position: relative; transition: transform 0.15s, background-color 0.15s; }
+.mood-card:hover { transform: translate(-3px, -3px) rotate(-1deg); background: var(--marigold); }
+.mood-card[aria-pressed="true"] { background: var(--rani); color: #fff; box-shadow: 6px 6px 0 var(--marigold); }
+.mood-card .m-tag { font-size: 13px; font-weight: 800; background: var(--ink); color: var(--marigold); padding: 2px 8px; display: inline-block; margin-bottom: 8px; }
+.mood-card .m-title { font-family: 'Rozha One', serif; font-size: 28px; line-height: 1.05; text-transform: none; display: block; }
+.mood-card .m-desc { font-size: 15px; font-weight: 600; margin-top: 6px; display: block; text-transform: none; }
+
+/* ==========================================================================
+   9. FILTER BAR & ALL SHOWS GRID (#shows)
+   ========================================================================== */
+.fbar { position: sticky; top: 62px; z-index: 30; background: var(--paper); border: 3px solid var(--ink); padding: 14px; margin: 20px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; box-shadow: 6px 6px 0 var(--ink); }
+.fbar label { font-size: 13px; font-weight: 800; display: flex; flex-direction: column; gap: 4px; }
+.fbar input[type="search"], .fbar input[type="date"], .fbar select { border: 2px solid var(--ink); padding: 6px 8px; background: #fff; color: var(--ink); border-radius: 0; width: 100%; font-weight: 600; }
+.fbar input[type="range"] { accent-color: var(--rani); cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; grid-column: 1 / -1; padding-top: 6px; border-top: 2px dotted var(--ink); }
+.chip { border: 2px solid var(--ink); background: #fff; padding: 2px 14px; font-weight: 700; font-size: 15px; transition: 0.15s; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--marigold); }
+.chip:hover { animation: jig 0.45s; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 28px; }
+
+.sug { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 26px; padding: 20px 26px; background: var(--marigold); border: 4px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); transform: rotate(-0.5deg); }
+.sug .qq { font-family: 'Rozha One', serif; text-transform: none; letter-spacing: 0; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.05; }
+
+/* ==========================================================================
+   10. TICKET STUB COMPONENT & THERMAL PRINTER
+   ========================================================================== */
+.tkw { display: flex; position: relative; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.28)); }
+.tkmain { --r: 14px; flex: 1; background: var(--paper); color: var(--ink); position: relative; min-width: 0; }
+.tkmain::before { content: ""; position: absolute; inset: 6px; border: 2px solid var(--vermilion); pointer-events: none; }
+.tkhead { padding: 8px 18px; font-weight: 800; font-size: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px dotted var(--ink); }
+.tkbody { padding: 14px 20px 18px; }
+.tkbody h4 { font-family: 'Rozha One', serif; font-weight: 400; font-size: 27px; line-height: 1.05; margin: 0 0 6px; text-transform: none; letter-spacing: 0; }
+.tkbody p { margin: 3px 0; font-weight: 600; font-size: 16px; }
+.stub { --r: 10px; width: 98px; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; border-left: 3px dotted var(--ink); transform-origin: top left; font-size: 12px; font-weight: 800; text-align: center; }
+.stub .bar { width: 100%; height: 44px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 9px); }
+.stub .v { writing-mode: vertical-rl; color: var(--vermilion); letter-spacing: 0.14em; }
+.stp { position: absolute; right: 16px; bottom: 12px; width: 104px; height: 104px; border-radius: 50%; border: 5px double var(--sage); color: var(--sage); display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 18px; line-height: 1.05; transform: rotate(-14deg); opacity: 0; background: rgba(243, 235, 221, 0.72); pointer-events: none; }
+.stp.x { border-color: var(--vermilion); color: var(--vermilion); }
+.tkw.static .stp, .tkw.done .stp { opacity: 1; }
+.tkw.done .stp { animation: slam 0.55s backwards; }
+.tkw.done .stub { animation: tear 0.85s 0.45s forwards; }
+@keyframes tear { to { transform: translate(16px, 12px) rotate(6deg); } }
+.viewer-tag { background: var(--peacock); color: var(--ink); font-weight: 800; font-size: 12px; padding: 1px 6px; border: 2px solid var(--ink); margin-left: 8px; }
+
+/* ==========================================================================
+   11. ACCOUNT, HISTORY & BOX OFFICE ADMIN (#account)
+   ========================================================================== */
+.account { background: var(--maroon); color: var(--paper); background-image: radial-gradient(rgba(255, 194, 26, 0.12) 2px, transparent 2.5px); background-size: 20px 20px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 22px 0; }
+.stat { background: var(--paper); color: var(--ink); padding: 16px; border: 3px solid var(--marigold); box-shadow: 5px 5px 0 var(--ink); }
+.stat b { display: block; font-family: 'Rozha One', serif; font-weight: 400; font-size: 36px; text-transform: none; letter-spacing: 0; }
+.tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+.tab { border: 2px solid var(--marigold); padding: 4px 18px; font-weight: 800; color: var(--marigold); }
+.tab[aria-pressed="true"] { background: var(--marigold); color: var(--ink); }
+.tkl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 22px; }
+.skeleton-row { background: rgba(243, 235, 221, 0.25); height: 150px; border: 2px dashed var(--marigold); animation: pulse 1.2s infinite; }
+
+.admin { margin-top: 34px; border: 4px dashed var(--marigold); background: rgba(42, 33, 24, 0.35); padding: 20px; color: var(--paper); }
+.admin input, .admin select { width: 100%; border: 2px solid var(--ink); padding: 8px 10px; background: var(--paper); color: var(--ink); font-weight: 600; }
+.admin table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 16px; background: var(--paper); color: var(--ink); }
+.admin th { background: var(--marigold); font-weight: 800; }
+.admin th, .admin td { border: 2px solid var(--ink); padding: 9px; text-align: left; }
+.admin .inline-err { color: var(--marigold); font-weight: 700; font-size: 13px; margin-top: 3px; min-height: 16px; text-transform: none; }
+.admin .empty-adm { text-align: center; font-family: 'Rozha One', serif; font-size: 24px; padding: 22px; background: var(--paper); color: var(--ink); margin-top: 14px; text-transform: none; }
+
+/* ==========================================================================
+   12. THE COUNTER (BOOKING MODAL OVERLAY)
+   ========================================================================== */
+.page { position: fixed; inset: 0; z-index: 80; overflow-y: auto; background: var(--paper); background-image: radial-gradient(rgba(42, 33, 24, 0.1) 1px, transparent 1.5px); background-size: 12px 12px; display: none; }
+.page.on { display: block; animation: pgin 0.3s ease-out; }
+.pg-h { padding: 26px 20px; display: grid; grid-template-columns: minmax(230px, 340px) 1fr; gap: 34px; align-items: center; max-width: 1040px; margin: 0 auto; }
+@media (max-width: 720px) { .pg-h { grid-template-columns: 1fr; } }
+.pg-h h2 { font-family: 'Rozha One', serif; font-weight: 400; font-size: clamp(34px, 5.5vw, 64px); line-height: 1; margin: 8px 0; text-transform: none; letter-spacing: 0; }
+.close { position: fixed; top: 12px; right: 16px; z-index: 90; background: var(--vermilion); color: #fff; border: 3px solid var(--ink); width: 44px; height: 44px; border-radius: 50%; font-size: 22px; font-weight: 800; box-shadow: 3px 3px 0 var(--ink); }
+.book { max-width: 1040px; margin: 0 auto 64px; padding: 0 20px; }
+.counter { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
+.counter button { width: 48px; height: 48px; border: 3px solid var(--ink); border-radius: 50%; font-size: 28px; font-weight: 800; background: var(--marigold); box-shadow: 3px 3px 0 var(--ink); }
+.counter button:disabled { opacity: 0.35; box-shadow: none; }
+.counter button:hover:not(:disabled) { animation: jig 0.45s; }
+.sum { max-width: 400px; font-size: 18px; font-weight: 700; background: #fff; border: 3px solid var(--ink); padding: 14px 18px; box-shadow: 5px 5px 0 var(--ink); }
+.sum div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--ink); padding: 5px 0; }
+.sum .tot { font-size: 28px; font-weight: 800; border-top: 3px double var(--ink); border-bottom: 0; margin-top: 6px; padding-top: 8px; color: var(--vermilion); }
+.err { color: var(--vermilion); font-weight: 800; min-height: 24px; margin: 10px 0; }
+.confirm { border: 5px double var(--sage); color: var(--sage); padding: 10px 32px; font-size: 26px; font-weight: 800; transform: rotate(-2.5deg); background: #fff; box-shadow: 5px 5px 0 var(--ink); transition: transform 0.15s; }
+.confirm:hover:not(:disabled) { transform: rotate(0deg) scale(1.04); background: var(--sage); color: #fff; }
+
+.printer { max-width: 640px; margin: 22px auto 0; }
+.slotbar { height: 36px; background: #23262E; border: 3px solid var(--ink); border-radius: 8px; position: relative; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3); z-index: 2; }
+.led { position: absolute; right: 12px; top: 10px; width: 11px; height: 11px; border-radius: 50%; background: #2fd35f; animation: blink 0.25s steps(2) infinite; }
+.feed { overflow: hidden; margin: -8px 14px 0; padding-bottom: 30px; }
+.feed .tkw { animation: printup 2.6s steps(16, end) both; }
+
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 22px; font-weight: 800; font-size: 16px; z-index: 140; border: 3px solid var(--marigold); box-shadow: 5px 5px 0 var(--ink); }
+.conf { position: fixed; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); z-index: 150; pointer-events: none; animation: cf 1s ease-out forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .rev { opacity: 1; transform: none; }
+  .oops { transform: rotate(11deg) scale(1); }
+}
+
+/* React app additions; original prototype styling above remains the visual source of truth. */
+.auth-panel{max-width:520px;margin:24px auto;padding:24px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--vermilion)}
+.auth-panel label{display:flex;flex-direction:column;gap:5px;font-weight:800;margin:10px 0}
+.auth-panel input{padding:9px;border:2px solid var(--ink);background:#fff;text-transform:none}
+.form-error{color:var(--vermilion);font-weight:800;text-transform:none}
+.poster{min-width:0}
+.poster[aria-disabled=true]{cursor:not-allowed;filter:grayscale(.35)}
+.loading-state,.error-state{padding:24px;border:3px dashed var(--ink);background:var(--paper);color:var(--ink);font-weight:800}

@@ -1,0 +1,30 @@
+AI Chat History Summary
+------------------------
+Project: Kata — Explore (Event Ticket Booking System)
+Tools Used: ChatGPT, GitHub Copilot, Google Gemini
+
+--- PHASE 1: SETUP & FRONTEND SCAFFOLD ---
+Prompt (ChatGPT/Copilot): "Generate a complete frontend environment for an Event Ticket Booking SPA. Output must be runnable with zero manual fixes. Use React 18, TypeScript, Vite, Tailwind CSS v3, React Router v6, TanStack Query v5, Axios, and React Hook Form + Zod. Ensure strict TypeScript and set up Vitest for testing."
+
+Prompt (ChatGPT): "Take this single-file HTML demo and convert it into production-ready React components using Tailwind. Preserve all custom CSS animations (ticket notches, stamp animations, printing effects) and the Indian maximalist visual design."
+
+--- PHASE 2: BACKEND & DATABASE ARCHITECTURE ---
+Prompt (ChatGPT/Copilot): "Create a Node.js + Express + TypeScript backend for an event booking system. Use Prisma with PostgreSQL. Include JWT authentication (bcrypt + jsonwebtoken). Create the folder structure: src/routes, src/middleware, src/lib. Generate package.json, tsconfig.json, and server.ts."
+
+Prompt (ChatGPT): "Generate a Prisma schema with three models: User (id, name, email, password, role), Event (id, code, name, venue, city, category, dateTime, price, seatsAvailable), and Booking (id, userId, eventId, tickets, total, status, bookingRef, createdAt). Add the relations."
+
+--- PHASE 3: CORE BUSINESS LOGIC & CONCURRENCY ---
+Prompt (ChatGPT): "Create the POST /api/events/:id/book route. Use Prisma's atomic updateMany with a WHERE condition on seatsAvailable >= tickets to atomically decrement seats and prevent race conditions. If count === 0, return 400. Then create the Booking record."
+
+Prompt (ChatGPT): "Fix this error: P2028 Transaction not found. Prisma transaction timed out in my booking route. Refactor the logic to be sequential without the $transaction wrapper, while keeping the atomic updateMany to prevent overselling."
+
+--- PHASE 4: AUTHENTICATION & OAUTH ---
+Prompt (ChatGPT): "Help me implement Google OAuth. I need the React implementation using @react-oauth/google and the backend route using google-auth-library to verify the token and issue my own JWT."
+
+--- PHASE 5: VISUAL ASSETS & ILLUSTRATIONS ---
+Prompt (Google Gemini): "Generate a set of custom SVG illustrations and background images for an Indian Maximalist event booking website. The images should feature vibrant colors (marigold, rani pink, peacock blue), intricate mandala patterns, and truck-art style borders. Include illustrations for event posters (music, comedy, sports)."
+
+--- PHASE 6: ENVIRONMENT DEBUGGING & DEPLOYMENT ---
+Prompt (ChatGPT): "Why is Vite throwing ERR_DLOPEN_FAILED on Windows? (Rollup native module blocked by Smart App Control). How do I bypass this?"
+
+Prompt (ChatGPT): "How to generate a secure JWT secret using Node.js crypto module, and how to properly configure the .env file and .gitignore for submission."
